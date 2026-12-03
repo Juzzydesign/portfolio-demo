@@ -109,20 +109,25 @@ a{color:inherit}
   from{opacity:0}
   to{opacity:1}
 }
-/* animated gradient border: pink, blue and purple travelling around the Pro card, starts once all cards are in */
+/* border: a short comet (blue head, pink, purple tail) leaves the top-right corner, travels clockwise once, then the border settles to purple */
+.cs-plans{--lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + .6s);--lap-dur:3.3s}
+.tier-featured{animation:tier-pop var(--pop-dur) ease-out both,border-settle .6s ease forwards;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger)),calc(var(--lap-delay) + var(--lap-dur))}
 .tier-featured::after{
   content:"";position:absolute;inset:-1.8px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;
-  background:conic-gradient(from var(--angle),#ee6fc6,#8b7cf8,#81ddfa,#ee6fc6); /* pink, purple, blue, clockwise */
+  background:conic-gradient(from var(--angle),transparent 0deg,transparent 285deg,#a99bf5 305deg,#ee6fc6 335deg,#6fb4ee 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
-  animation:border-in .6s ease forwards,border-spin 4s linear infinite;
-  animation-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur))
+  animation:comet-in .2s ease forwards,border-spin var(--lap-dur) linear forwards,comet-out .5s ease forwards;
+  animation-delay:var(--lap-delay),var(--lap-delay),calc(var(--lap-delay) + var(--lap-dur) - .2s)
 }
-@keyframes border-in{to{opacity:1}}
-@keyframes border-spin{to{--angle:394deg}} /* one full clockwise turn from the start angle */
+@keyframes comet-in{to{opacity:1}}
+@keyframes comet-out{from{opacity:1}to{opacity:0}}
+@keyframes border-spin{to{--angle:394deg}} /* one full clockwise turn from the top-right corner */
+@keyframes border-settle{to{border-color:#9a8ff5}}
 @media (prefers-reduced-motion:reduce){
-  .tier{opacity:1;animation:none}
-  .tier-featured::after{opacity:1;animation:none}
+  .tier,.tier-featured{opacity:1;animation:none}
+  .tier-featured{border-color:#9a8ff5}
+  .tier-featured::after{display:none}
 }
 .tier-name{font-size:20.36px;font-weight:700}
 .tier-desc{font-size:14.37px;margin-top:3.59px}
