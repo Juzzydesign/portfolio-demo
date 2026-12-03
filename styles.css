@@ -13,7 +13,7 @@
   --spacing-12:12px;--spacing-24:24px;--spacing-32:32px;--spacing-60:60px;
   --radius-8:8px;--radius-16:16px;
 
-  --type-h3:24px;--type-h4:20px;--type-body-md:16px;--type-label-lg:16px;--type-label-md:14px;
+  --type-h2:32px;--type-h3:24px;--type-h4:20px;--type-body-md:16px;--type-label-lg:16px;--type-label-md:14px;
   --font-weight-body:400;--font-weight-label:500;
 }
 *{box-sizing:border-box;margin:0}
@@ -88,6 +88,29 @@ a{color:inherit}
 .foot{border-bottom:0}
 .foot .col{height:60px;display:flex;align-items:center;justify-content:center;color:var(--color-text-secondary);font-size:var(--type-label-md);font-weight:var(--font-weight-label);text-align:center;padding:0 16px}
 
+/* ---------- Case study page (Figma "Case study") ---------- */
+.nav-inner-case{padding:0 105px}
+.back{display:inline-flex;text-decoration:none}
+.cs-head{padding:45px 104px 43px}
+.cs-head h1{font-size:var(--type-h2);font-weight:var(--font-weight-label);line-height:normal;max-width:528px}
+.cs-intro{max-width:496px;margin-top:18px;color:var(--color-text-secondary);font-weight:var(--font-weight-label);line-height:normal}
+
+.cs-plans{background:var(--color-surface-subtle);display:flex;justify-content:center;align-items:stretch;gap:20px;padding:67px 24px}
+.tier{font-family:'Figtree',var(--primitive-font-family-sans);width:282.66px;background:#fff;border-radius:16.77px;padding:19.16px;display:flex;flex-direction:column;gap:19.16px;box-shadow:0 2.4px 4.8px rgba(0,0,0,.04);color:#111;line-height:normal}
+.tier-featured{border:1.8px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#e4e4e6 45%,#ee6fc6) border-box}
+.tier-name{font-size:20.36px;font-weight:700}
+.tier-desc{font-size:14.37px;margin-top:3.59px}
+.tier-price{display:flex;align-items:baseline;gap:7.19px;padding-bottom:11.98px}
+.tier-price b{font-size:28.75px;font-weight:700}
+.tier-price span{font-size:14.37px}
+.tier-note{font-size:14.37px;color:var(--color-text-secondary);margin-top:3.59px}
+.tier-cta{display:flex;align-items:center;justify-content:center;height:32.34px;border-radius:20.36px;background:#8b7cf8;color:#fff;font-size:14.37px;font-weight:600;text-decoration:none;transition:filter .15s}
+.tier-cta:hover{filter:brightness(.94)}
+.tier-features{list-style:none;margin:0;padding:16.77px;background:#f7f7ff;border-radius:14.37px;display:flex;flex-direction:column;gap:13.18px;font-size:11.98px}
+.tier-features li{display:flex;align-items:center;gap:7.19px;color:#111}
+.tier-features svg{flex:none}
+.tier-features li.off{color:#9a9aa8;text-decoration:line-through}
+
 /* Responsive: matches Figma "Mobile/landing" (390px wide) */
 @media (max-width:760px){
   .col{border-left:0;border-right:0}
@@ -116,6 +139,14 @@ a{color:inherit}
   .portrait{order:2;width:100%;height:auto;margin:40px 0 0}
   .portrait img{height:auto}
   .about-actions{order:3;margin-top:var(--spacing-32)}
+
+  /* case study */
+  .nav-inner.nav-inner-case{justify-content:space-between;padding:0 24px}
+  .nav-inner.nav-inner-case .email{display:inline}
+  .cs-head{padding:32px 24px}
+  .cs-head h1{font-size:var(--type-h3)}
+  .cs-plans{flex-direction:column;align-items:center;gap:20px;padding:40px 24px}
+  .tier{width:100%;max-width:342px}
 
   .foot .col{font-size:12px}
 }
