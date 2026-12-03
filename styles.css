@@ -107,8 +107,8 @@ a{color:inherit}
    600ms   Max starts
    1300ms  last card lands
    1700ms  after a 400ms hold, a short blue band leaves the top edge
-           and travels clockwise (linear, 700ms), shifting to pink
-   2400ms  lap ends; border eases to purple
+           and travels clockwise (linear, 2400ms), shifting to pink
+   4100ms  lap ends; border eases to purple
 */
 .cs-plans{
   --pop-delay:300;
@@ -117,8 +117,8 @@ a{color:inherit}
   --pop-ease:cubic-bezier(.4,0,.2,1);
   --lap-hold:400;
   --lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + var(--lap-hold));
-  --lap-dur:700;
-  --settle-dur:200;
+  --lap-dur:2400;
+  --settle-dur:280;
 }
 .tier{
   --i:0;
