@@ -101,7 +101,7 @@ a{color:inherit}
 
 /* ---- Load animation: cards pop in one after another, then the Pro border animates ---- */
 @property --angle{syntax:'<angle>';initial-value:34deg;inherits:false} /* 34deg = top-right corner of the Pro card */
-.cs-plans{--pop-delay:.8s;--pop-stagger:.25s;--pop-dur:.8s}
+.cs-plans{--pop-delay:.8s;--pop-stagger:.5s;--pop-dur:1s}
 .tier{--i:0;opacity:0;animation:tier-pop var(--pop-dur) cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger))}
 .tier:nth-child(2){--i:1}
 .tier:nth-child(3){--i:2}
