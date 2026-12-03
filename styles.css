@@ -99,24 +99,27 @@ a{color:inherit}
 .tier{font-family:'Figtree',var(--primitive-font-family-sans);width:282.66px;background:#fff;border-radius:16.77px;padding:19.16px;display:flex;flex-direction:column;gap:19.16px;box-shadow:0 2.4px 4.8px rgba(0,0,0,.04);color:#111;line-height:normal}
 .tier-featured{position:relative;overflow:visible;border:1.8px solid #e4e4e6}
 
-/* ---- Load animation: cards rise in, then a comet paints the Pro border ----
+/* ---- Load animation: cards rise in, then a comet laps the Pro border ----
    Timing tokens are milliseconds so CSS and the border script share one clock.
    0ms     heading is on screen; cards are hidden
    500ms   Free starts rising in
-   660ms   Pro starts
-   820ms   Max starts
-   1460ms  last card lands
-   1640ms  comet leaves the top-right corner and paints clockwise at path speed
-   3840ms  trail is complete; comet fades; border stays purple
+   680ms   Pro starts
+   860ms   Max starts
+   1560ms  last card lands
+   1780ms  comet leaves the top-right (pink), stays on the grey border
+   ~40%    colour has moved to purple
+   top-left colour is blue
+   4780ms  lap ends; comet fades; border eases to purple
 */
 .cs-plans{
   --pop-delay:500;
-  --pop-stagger:160;
-  --pop-dur:640;
+  --pop-stagger:180;
+  --pop-dur:700;
   --pop-ease:cubic-bezier(.4,0,.2,1);
-  --lap-hold:180;
+  --lap-hold:220;
   --lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + var(--lap-hold));
-  --lap-dur:2200;
+  --lap-dur:3000;
+  --settle-dur:400;
 }
 .tier{
   --i:0;
@@ -128,7 +131,7 @@ a{color:inherit}
 .tier-featured{
   animation:
     tier-in calc(var(--pop-dur) * 1ms) var(--pop-ease) both,
-    border-settle 1ms linear both;
+    border-settle calc(var(--settle-dur) * 1ms) ease both;
   animation-delay:
     calc((var(--pop-delay) + var(--i) * var(--pop-stagger)) * 1ms),
     calc((var(--lap-delay) + var(--lap-dur)) * 1ms);
@@ -151,14 +154,11 @@ a{color:inherit}
   fill:none;
   stroke-linejoin:round;
 }
-.tier-trace-trail{stroke:#9a8ff5;stroke-width:2.2}
-.tier-trace-tail,.tier-trace-mid,.tier-trace-head{stroke-linecap:round;opacity:0}
-.tier-trace-tail{stroke:#9a8ff5;stroke-width:1.8}
-.tier-trace-mid{stroke:#ee6fc6;stroke-width:2}
+.tier-trace-tail,.tier-trace-head{stroke-linecap:round;opacity:0;stroke:#ee6fc6}
+.tier-trace-tail{stroke-width:1.8}
 .tier-trace-head{
-  stroke:#6fb4ee;
   stroke-width:2.2;
-  filter:drop-shadow(0 0 3px #6fb4ee);
+  filter:drop-shadow(0 0 3px #ee6fc6);
 }
 @media (prefers-reduced-motion:reduce){
   .tier,.tier-featured{opacity:1;transform:none;animation:none}

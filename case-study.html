@@ -40,9 +40,7 @@
     </article>
     <article class="tier tier-featured">
       <svg class="tier-trace" aria-hidden="true">
-        <path class="tier-trace-trail"/>
         <path class="tier-trace-tail"/>
-        <path class="tier-trace-mid"/>
         <path class="tier-trace-head"/>
       </svg>
       <div><h2 class="tier-name">Pro</h2><p class="tier-desc">For everyday fitness</p></div>
@@ -81,10 +79,11 @@
   const svg = card && card.querySelector('.tier-trace');
   if (!plans || !card || !svg) return;
 
-  const trail = svg.querySelector('.tier-trace-trail');
-  const comets = [
-    { el: svg.querySelector('.tier-trace-tail'), frac: 0.12 },
-    { el: svg.querySelector('.tier-trace-mid'), frac: 0.07 },
+  const PINK = '#ee6fc6';
+  const PURPLE = '#8b7cf8';
+  const BLUE = '#6fb4ee';
+  const layers = [
+    { el: svg.querySelector('.tier-trace-tail'), frac: 0.07 },
     { el: svg.querySelector('.tier-trace-head'), frac: 0.03 }
   ];
   const RADIUS = 16.77;
@@ -92,6 +91,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let finished = reduce;
   let playing = false;
+  let stops = { purple: 0.38, topLeft: 0.8 };
 
   function token(name) {
     return parseFloat(getComputedStyle(plans).getPropertyValue(name)) || 0;
@@ -114,56 +114,70 @@
     ].join(' ');
   }
 
+  // Path starts at top-right and runs clockwise. Purple lands near the
+  // bottom-right; blue is keyed to the top-left corner.
+  function colorStops(w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    const side = Math.max(0, w - 2 * r);
+    const tall = Math.max(0, h - 2 * r);
+    const arc = Math.PI * r / 2;
+    const peri = 2 * side + 2 * tall + 4 * arc;
+    const purple = (arc + tall + arc) / peri;
+    const topLeft = (arc + tall + arc + side + arc + tall + arc / 2) / peri;
+    return { purple: purple, topLeft: topLeft };
+  }
+
   function layout() {
     const w = card.offsetWidth;
     const h = card.offsetHeight;
     if (!w || !h) return 0;
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    const d = roundedRectFromTopRight(
-      STROKE / 2,
-      STROKE / 2,
-      w - STROKE,
-      h - STROKE,
-      RADIUS - STROKE / 2
-    );
-    trail.setAttribute('d', d);
-    comets.forEach(function (c) { c.el.setAttribute('d', d); });
-    const len = trail.getTotalLength();
-    trail.style.strokeDasharray = String(len);
-    comets.forEach(function (c) {
+    const r = RADIUS - STROKE / 2;
+    const d = roundedRectFromTopRight(STROKE / 2, STROKE / 2, w - STROKE, h - STROKE, r);
+    layers.forEach(function (c) { c.el.setAttribute('d', d); });
+    const len = layers[0].el.getTotalLength();
+    stops = colorStops(w - STROKE, h - STROKE, r);
+    layers.forEach(function (c) {
       c.el.style.strokeDasharray = (len * c.frac) + ' ' + len;
-    });
-    if (finished) {
-      trail.style.strokeDashoffset = '0';
-      comets.forEach(function (c) { c.el.style.opacity = '0'; });
-    } else if (!playing) {
-      trail.style.strokeDashoffset = String(len);
-      comets.forEach(function (c) {
+      if (!playing) {
         c.el.style.strokeDashoffset = '0';
         c.el.style.opacity = '0';
-      });
-    }
+      }
+    });
     return len;
   }
 
   function play(len) {
-    if (reduce || !len || !trail.animate || playing || finished) return;
+    if (reduce || !len || !layers[0].el.animate || playing || finished) return;
     playing = true;
     const lapDelay = token('--pop-delay') + 2 * token('--pop-stagger') + token('--pop-dur') + token('--lap-hold');
     const lapDur = token('--lap-dur');
+    const purpleAt = stops.purple;
+    const blueAt = Math.min(stops.topLeft, 0.9);
+    const holdPink = Math.min(0.14, purpleAt - 0.04);
+    const holdPurple = Math.max(purpleAt + 0.04, blueAt - 0.08);
 
-    trail.animate(
-      [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-      { duration: lapDur, delay: lapDelay, fill: 'forwards', easing: 'linear' }
-    );
-
-    comets.forEach(function (c) {
+    layers.forEach(function (c, i) {
+      const glow = i === 1;
+      function frame(p, opacity, color) {
+        return {
+          strokeDashoffset: -len * p,
+          opacity: opacity,
+          stroke: color,
+          filter: glow ? 'drop-shadow(0 0 3px ' + color + ')' : 'none',
+          offset: p
+        };
+      }
       const anim = c.el.animate(
         [
-          { strokeDashoffset: 0, opacity: 0, offset: 0 },
-          { strokeDashoffset: -len * 0.04, opacity: 1, offset: 0.04 },
-          { strokeDashoffset: -len * 0.9, opacity: 1, offset: 0.9 },
-          { strokeDashoffset: -len, opacity: 0, offset: 1 }
+          frame(0, 0, PINK),
+          frame(0.03, 1, PINK),
+          frame(holdPink, 1, PINK),
+          frame(purpleAt, 1, PURPLE),
+          frame(holdPurple, 1, PURPLE),
+          frame(blueAt, 1, BLUE),
+          frame(0.92, 1, BLUE),
+          frame(1, 0, BLUE)
         ],
         { duration: lapDur, delay: lapDelay, fill: 'forwards', easing: 'linear' }
       );
