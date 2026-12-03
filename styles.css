@@ -101,32 +101,31 @@ a{color:inherit}
 
 /* ---- Load animation: cards pop in one after another, then the Pro border animates ---- */
 @property --angle{syntax:'<angle>';initial-value:34deg;inherits:false} /* 34deg = top-right corner of the Pro card */
-.cs-plans{--pop-delay:.8s;--pop-stagger:.18s;--pop-dur:.4s}
-.tier{--i:0;opacity:0;animation:tier-pop var(--pop-dur) ease-out both;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger))}
+.cs-plans{--pop-delay:.8s;--pop-stagger:.25s;--pop-dur:.8s}
+.tier{--i:0;opacity:0;animation:tier-pop var(--pop-dur) cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger))}
 .tier:nth-child(2){--i:1}
 .tier:nth-child(3){--i:2}
 @keyframes tier-pop{
   from{opacity:0}
   to{opacity:1}
 }
-/* border: a short comet (blue head, pink, purple tail) leaves the top-right corner, travels clockwise once, then the border settles to purple */
-.cs-plans{--lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + .6s);--lap-dur:3.3s}
-.tier-featured{animation:tier-pop var(--pop-dur) ease-out both,border-settle .6s ease forwards;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger)),calc(var(--lap-delay) + var(--lap-dur))}
+/* border: one comet travels clockwise once around the grey border, shifting purple to blue, and lands back at the top-right where it started */
+@property --c{syntax:'<color>';initial-value:#8b7cf8;inherits:false}
+.cs-plans{--lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + .4s);--lap-dur:3.6s}
+.tier-featured{animation:tier-pop var(--pop-dur) cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger))}
 .tier-featured::after{
   content:"";position:absolute;inset:-1.8px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;
-  background:conic-gradient(from var(--angle),transparent 0deg,transparent 285deg,#ee6fc6 325deg,#6fb4ee 360deg);
+  background:conic-gradient(from var(--angle),transparent 0deg,transparent 290deg,var(--c) 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
-  animation:comet-in .2s ease forwards,border-spin var(--lap-dur) linear forwards,comet-out .5s ease forwards;
-  animation-delay:var(--lap-delay),var(--lap-delay),calc(var(--lap-delay) + var(--lap-dur) - .2s)
+  animation:comet-in .4s ease forwards,border-spin var(--lap-dur) cubic-bezier(.45,0,.55,1) forwards,comet-out .6s ease forwards;
+  animation-delay:var(--lap-delay),var(--lap-delay),calc(var(--lap-delay) + var(--lap-dur))
 }
 @keyframes comet-in{to{opacity:1}}
 @keyframes comet-out{from{opacity:1}to{opacity:0}}
-@keyframes border-spin{to{--angle:394deg}} /* one full clockwise turn from the top-right corner */
-@keyframes border-settle{to{border-color:#9a8ff5}}
+@keyframes border-spin{to{--angle:394deg;--c:#6fb4ee}} /* one clockwise lap, purple to blue */
 @media (prefers-reduced-motion:reduce){
   .tier,.tier-featured{opacity:1;animation:none}
-  .tier-featured{border-color:#9a8ff5}
   .tier-featured::after{display:none}
 }
 .tier-name{font-size:20.36px;font-weight:700}
