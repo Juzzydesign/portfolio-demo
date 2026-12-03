@@ -106,9 +106,9 @@ a{color:inherit}
    680ms   Pro starts
    860ms   Max starts
    1560ms  last card lands
-   1780ms  comet leaves the top-right (pink), stays on the grey border
-   ~40%    colour has moved to purple
-   top-left colour is blue
+   1780ms  comet leaves the top-right (pink) on the grey border
+           a long tail keeps the colours the head has already passed
+           (pink → purple → blue at the top-left)
    4780ms  lap ends; comet fades; border eases to purple
 */
 .cs-plans{
@@ -152,13 +152,9 @@ a{color:inherit}
 }
 .tier-trace path{
   fill:none;
+  stroke-linecap:round;
   stroke-linejoin:round;
-}
-.tier-trace-tail,.tier-trace-head{stroke-linecap:round;opacity:0;stroke:#ee6fc6}
-.tier-trace-tail{stroke-width:1.8}
-.tier-trace-head{
-  stroke-width:2.2;
-  filter:drop-shadow(0 0 3px #ee6fc6);
+  opacity:0;
 }
 @media (prefers-reduced-motion:reduce){
   .tier,.tier-featured{opacity:1;transform:none;animation:none}
