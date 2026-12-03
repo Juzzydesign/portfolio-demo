@@ -97,42 +97,102 @@ a{color:inherit}
 
 .cs-plans{background:var(--color-surface-subtle);display:flex;justify-content:center;align-items:stretch;gap:20px;padding:67px 24px}
 .tier{font-family:'Figtree',var(--primitive-font-family-sans);width:282.66px;background:#fff;border-radius:16.77px;padding:19.16px;display:flex;flex-direction:column;gap:19.16px;box-shadow:0 2.4px 4.8px rgba(0,0,0,.04);color:#111;line-height:normal}
-.tier-featured{position:relative;border:1.8px solid #e4e4e6}
+.tier-featured{position:relative;overflow:visible;border:2px solid #e4e4e6}
 
-/* ---- Load animation: cards pop in one after another, then the Pro border animates ---- */
-@property --angle{syntax:'<angle>';initial-value:34deg;inherits:false} /* 34deg = top-right corner of the Pro card */
-.cs-plans{--pop-delay:.9s;--pop-stagger:.15s;--pop-dur:.5s}
-.tier{--i:0;opacity:0;animation:tier-pop var(--pop-dur) cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger))}
+@property --pro-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --pro-hue{syntax:"<number>";inherits:false;initial-value:252}
+@property --pro-chroma{syntax:"<number>";inherits:false;initial-value:0}
+@property --pro-light{syntax:"<number>";inherits:false;initial-value:0.92}
+@property --pro-ring{syntax:"<color>";inherits:false;initial-value:#e4e4e6}
+
+/* ---- Load animation: cards rise in, then one colour laps the Pro border ----
+   Matches social-examples / animation.mp4: one hue at a time
+   (blue, pink, purple — never orange), top-right, clockwise, 5s.
+   0ms     heading is on screen; cards are hidden
+   300ms   Free starts rising in
+   450ms   Pro starts
+   600ms   Max starts
+   1300ms  last card lands
+   1700ms  after a 400ms hold, a blue band starts at the top-right
+   ~6700ms lap ends; the full border is purple
+*/
+.cs-plans{
+  --pop-delay:300;
+  --pop-stagger:150;
+  --pop-dur:700;
+  --pop-ease:cubic-bezier(.4,0,.2,1);
+  --lap-hold:400;
+  --lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + var(--lap-hold));
+  --lap-dur:5000;
+  --settle-dur:400;
+}
+.tier{
+  --i:0;
+  opacity:0;
+  transform:translateY(12px);
+  animation:tier-in calc(var(--pop-dur) * 1ms) var(--pop-ease) both;
+  animation-delay:calc((var(--pop-delay) + var(--i) * var(--pop-stagger)) * 1ms);
+}
+.tier-featured{
+  animation:
+    tier-in calc(var(--pop-dur) * 1ms) var(--pop-ease) both,
+    border-settle calc(var(--settle-dur) * 1ms) ease both;
+  animation-delay:
+    calc((var(--pop-delay) + var(--i) * var(--pop-stagger)) * 1ms),
+    calc((var(--lap-delay) + var(--lap-dur)) * 1ms);
+}
 .tier:nth-child(2){--i:1}
 .tier:nth-child(3){--i:2}
-@keyframes tier-pop{
-  from{opacity:0}
-  to{opacity:1}
+@keyframes tier-in{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
 }
-/* border: one comet travels clockwise once around the grey border, shifting blue to pink to purple, and ends at the top-right as a solid purple border */
-@property --c{syntax:'<color>';initial-value:#6fb4ee;inherits:false}
-.cs-plans{--lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + .8s);--lap-dur:3.3s}
-.tier-featured{animation:tier-pop var(--pop-dur) cubic-bezier(.4,0,.2,1) both,border-settle .6s ease forwards;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger)),calc(var(--lap-delay) + var(--lap-dur))}
-.tier-featured::after{
-  content:"";position:absolute;inset:-1.8px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;
-  background:conic-gradient(from var(--angle),transparent 0deg,transparent 290deg,var(--c) 360deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  animation:comet-in .4s ease forwards,border-spin var(--lap-dur) cubic-bezier(.45,0,.55,1) forwards,comet-out .6s ease forwards;
-  animation-delay:var(--lap-delay),var(--lap-delay),calc(var(--lap-delay) + var(--lap-dur))
+@keyframes border-settle{to{border-color:#9d8cff}}
+
+.tier-featured > *{position:relative;z-index:1}
+.tier-featured::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  z-index:1;
+  border-radius:18.77px;
+  padding:2px;
+  pointer-events:none;
+  background:conic-gradient(
+    in oklch shorter hue
+    from calc(-45deg + var(--pro-angle)) at 50% 50%,
+    var(--pro-ring) 0deg,
+    oklch(var(--pro-light) var(--pro-chroma) var(--pro-hue)) 22deg,
+    oklch(var(--pro-light) var(--pro-chroma) var(--pro-hue)) 68deg,
+    var(--pro-ring) 90deg,
+    var(--pro-ring) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  animation:pro-band calc(var(--lap-dur) * 1ms) linear both;
+  animation-delay:calc(var(--lap-delay) * 1ms);
 }
-@keyframes comet-in{to{opacity:1}}
-@keyframes comet-out{from{opacity:1}to{opacity:0}}
-@keyframes border-spin{ /* one clockwise lap, colour shifts blue to pink to purple */
-  0%{--angle:34deg;--c:#6fb4ee}
-  50%{--c:#ee6fc6}
-  100%{--angle:394deg;--c:#9a8ff5}
+@keyframes pro-band{
+  /* Hue is a number so it never wraps through yellow/orange:
+     252 blue → 342 magenta-pink → 288 purple */
+  0%{--pro-angle:0deg;--pro-hue:252;--pro-chroma:0;--pro-light:0.92;--pro-ring:#e4e4e6}
+  8%{--pro-hue:252;--pro-chroma:0.16;--pro-light:0.70}
+  32%{--pro-hue:252;--pro-chroma:0.16;--pro-light:0.70}
+  46%{--pro-hue:342;--pro-chroma:0.20;--pro-light:0.71}
+  70%{--pro-hue:342;--pro-chroma:0.20;--pro-light:0.71}
+  84%{--pro-hue:288;--pro-chroma:0.16;--pro-light:0.70;--pro-ring:#e4e4e6}
+  100%{--pro-angle:360deg;--pro-hue:288;--pro-chroma:0.16;--pro-light:0.70;--pro-ring:#9d8cff}
 }
-@keyframes border-settle{to{border-color:#9a8ff5}}
 @media (prefers-reduced-motion:reduce){
-  .tier,.tier-featured{opacity:1;animation:none}
-  .tier-featured{border-color:#9a8ff5}
-  .tier-featured::after{display:none}
+  .tier,.tier-featured{opacity:1;transform:none;animation:none}
+  .tier-featured{border-color:#9d8cff}
+  .tier-featured::before{animation:none;background:#9d8cff}
 }
 .tier-name{font-size:20.36px;font-weight:700}
 .tier-desc{font-size:14.37px;margin-top:3.59px}
