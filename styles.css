@@ -114,7 +114,7 @@ a{color:inherit}
 .tier-featured{animation:tier-pop var(--pop-dur) ease-out both,border-settle .6s ease forwards;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger)),calc(var(--lap-delay) + var(--lap-dur))}
 .tier-featured::after{
   content:"";position:absolute;inset:-1.8px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;
-  background:conic-gradient(from var(--angle),transparent 0deg,transparent 285deg,#a99bf5 305deg,#ee6fc6 335deg,#6fb4ee 360deg);
+  background:conic-gradient(from var(--angle),transparent 0deg,transparent 285deg,#ee6fc6 325deg,#6fb4ee 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
   animation:comet-in .2s ease forwards,border-spin var(--lap-dur) linear forwards,comet-out .5s ease forwards;
