@@ -100,12 +100,14 @@ a{color:inherit}
 .tier-featured{position:relative;overflow:visible;border:2px solid #e4e4e6}
 
 @property --pro-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
-@property --pro-seg{syntax:"<color>";inherits:false;initial-value:#e4e4e6}
+@property --pro-hue{syntax:"<number>";inherits:false;initial-value:252}
+@property --pro-chroma{syntax:"<number>";inherits:false;initial-value:0}
+@property --pro-light{syntax:"<number>";inherits:false;initial-value:0.92}
 @property --pro-ring{syntax:"<color>";inherits:false;initial-value:#e4e4e6}
 
 /* ---- Load animation: cards rise in, then one colour laps the Pro border ----
-   Matches social-examples / animation.mp4: a single hue at a time,
-   starting at the top-right, clockwise, 5s linear.
+   Matches social-examples / animation.mp4: one hue at a time
+   (blue, pink, purple — never orange), top-right, clockwise, 5s.
    0ms     heading is on screen; cards are hidden
    300ms   Free starts rising in
    450ms   Pro starts
@@ -157,10 +159,11 @@ a{color:inherit}
   padding:2px;
   pointer-events:none;
   background:conic-gradient(
+    in oklch shorter hue
     from calc(-45deg + var(--pro-angle)) at 50% 50%,
     var(--pro-ring) 0deg,
-    var(--pro-seg) 22deg,
-    var(--pro-seg) 68deg,
+    oklch(var(--pro-light) var(--pro-chroma) var(--pro-hue)) 22deg,
+    oklch(var(--pro-light) var(--pro-chroma) var(--pro-hue)) 68deg,
     var(--pro-ring) 90deg,
     var(--pro-ring) 360deg
   );
@@ -176,13 +179,15 @@ a{color:inherit}
   animation-delay:calc(var(--lap-delay) * 1ms);
 }
 @keyframes pro-band{
-  0%{--pro-angle:0deg;--pro-seg:#e4e4e6;--pro-ring:#e4e4e6}
-  8%{--pro-seg:#4da3ff}
-  28%{--pro-seg:#4da3ff}
-  48%{--pro-seg:#ff5cad}
-  68%{--pro-seg:#ff5cad}
-  82%{--pro-seg:#9d8cff;--pro-ring:#e4e4e6}
-  100%{--pro-angle:360deg;--pro-seg:#9d8cff;--pro-ring:#9d8cff}
+  /* Hue is a number so it never wraps through yellow/orange:
+     252 blue → 342 magenta-pink → 288 purple */
+  0%{--pro-angle:0deg;--pro-hue:252;--pro-chroma:0;--pro-light:0.92;--pro-ring:#e4e4e6}
+  8%{--pro-hue:252;--pro-chroma:0.16;--pro-light:0.70}
+  32%{--pro-hue:252;--pro-chroma:0.16;--pro-light:0.70}
+  46%{--pro-hue:342;--pro-chroma:0.20;--pro-light:0.71}
+  70%{--pro-hue:342;--pro-chroma:0.20;--pro-light:0.71}
+  84%{--pro-hue:288;--pro-chroma:0.16;--pro-light:0.70;--pro-ring:#e4e4e6}
+  100%{--pro-angle:360deg;--pro-hue:288;--pro-chroma:0.16;--pro-light:0.70;--pro-ring:#9d8cff}
 }
 @media (prefers-reduced-motion:reduce){
   .tier,.tier-featured{opacity:1;transform:none;animation:none}
