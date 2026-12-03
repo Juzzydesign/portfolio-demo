@@ -97,34 +97,33 @@ a{color:inherit}
 
 .cs-plans{background:var(--color-surface-subtle);display:flex;justify-content:center;align-items:stretch;gap:20px;padding:67px 24px}
 .tier{font-family:'Figtree',var(--primitive-font-family-sans);width:282.66px;background:#fff;border-radius:16.77px;padding:19.16px;display:flex;flex-direction:column;gap:19.16px;box-shadow:0 2.4px 4.8px rgba(0,0,0,.04);color:#111;line-height:normal}
-.tier-featured{position:relative;overflow:visible;border:1.8px solid #e4e4e6}
+.tier-featured{position:relative;overflow:visible;border:2px solid #e4e4e6}
 
 /* ---- Load animation: cards rise in, then a comet laps the Pro border ----
    Timing tokens are milliseconds so CSS and the border script share one clock.
    0ms     heading is on screen; cards are hidden
-   500ms   Free starts rising in
-   680ms   Pro starts
-   860ms   Max starts
-   1560ms  last card lands
-   1780ms  comet leaves the top-right (pink) on the grey border
-           a long tail keeps the colours the head has already passed
-           (pink → purple → blue at the top-left)
-   4780ms  lap ends; comet fades; border eases to purple
+   300ms   Free starts rising in
+   450ms   Pro starts
+   600ms   Max starts
+   1300ms  last card lands
+   1700ms  after a 400ms hold, a short blue band leaves the top edge
+           and travels clockwise (linear, 700ms), shifting to pink
+   2400ms  lap ends; border eases to purple
 */
 .cs-plans{
-  --pop-delay:500;
-  --pop-stagger:180;
+  --pop-delay:300;
+  --pop-stagger:150;
   --pop-dur:700;
   --pop-ease:cubic-bezier(.4,0,.2,1);
-  --lap-hold:220;
+  --lap-hold:400;
   --lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + var(--lap-hold));
-  --lap-dur:3000;
-  --settle-dur:400;
+  --lap-dur:700;
+  --settle-dur:200;
 }
 .tier{
   --i:0;
   opacity:0;
-  transform:translateY(20px);
+  transform:translateY(12px);
   animation:tier-in calc(var(--pop-dur) * 1ms) var(--pop-ease) both;
   animation-delay:calc((var(--pop-delay) + var(--i) * var(--pop-stagger)) * 1ms);
 }
@@ -139,15 +138,15 @@ a{color:inherit}
 .tier:nth-child(2){--i:1}
 .tier:nth-child(3){--i:2}
 @keyframes tier-in{
-  from{opacity:0;transform:translateY(20px)}
+  from{opacity:0;transform:translateY(12px)}
   to{opacity:1;transform:translateY(0)}
 }
-@keyframes border-settle{to{border-color:#9a8ff5}}
+@keyframes border-settle{to{border-color:#9d8cff}}
 
 .tier-trace{
   position:absolute;
-  top:-1.8px;left:-1.8px;
-  width:calc(100% + 3.6px);height:calc(100% + 3.6px);
+  top:-2px;left:-2px;
+  width:calc(100% + 4px);height:calc(100% + 4px);
   display:block;overflow:visible;pointer-events:none;z-index:1;
 }
 .tier-trace path{
@@ -158,7 +157,7 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){
   .tier,.tier-featured{opacity:1;transform:none;animation:none}
-  .tier-featured{border-color:#9a8ff5}
+  .tier-featured{border-color:#9d8cff}
   .tier-trace{display:none}
 }
 .tier-name{font-size:20.36px;font-weight:700}

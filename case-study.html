@@ -76,19 +76,18 @@
   const svg = card && card.querySelector('.tier-trace');
   if (!plans || !card || !svg) return;
 
-  const PINK = '#ee6fc6';
-  const PURPLE = '#8b7cf8';
-  const BLUE = '#6fb4ee';
-  const COUNT = 24;
-  const TAIL = 0.64;
+  const BLUE = '#4da3ff';
+  const PINK = '#ff5cad';
+  const PURPLE = '#c084fc';
+  const COUNT = 18;
+  const TAIL = 0.28;
   const RADIUS = 16.77;
-  const STROKE = 1.8;
+  const STROKE = 2;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const segments = [];
   let finished = reduce;
   let playing = false;
-  let stops = { purple: 0.38, topLeft: 0.8 };
   let raf = 0;
 
   function ensureSegments() {
@@ -127,19 +126,22 @@
     ]);
   }
 
-  function colorAt(p, holdPink, purpleAt, blueAt) {
-    if (p <= holdPink) return PINK;
-    if (p <= purpleAt) return lerpColor(PINK, PURPLE, (p - holdPink) / (purpleAt - holdPink));
-    if (p <= blueAt) return lerpColor(PURPLE, BLUE, (p - purpleAt) / (blueAt - purpleAt));
-    return BLUE;
+  function colorAt(p) {
+    p = Math.max(0, Math.min(1, p));
+    if (p <= 0.18) return BLUE;
+    if (p <= 0.55) return lerpColor(BLUE, PINK, (p - 0.18) / 0.37);
+    if (p <= 0.82) return lerpColor(PINK, PURPLE, (p - 0.55) / 0.27);
+    return PURPLE;
   }
 
-  function roundedRectFromTopRight(x, y, w, h, r) {
+  function roundedRectFromTop(x, y, w, h, r) {
     r = Math.max(0, Math.min(r, w / 2, h / 2));
     const x2 = x + w;
     const y2 = y + h;
+    const mid = x + w / 2;
     return [
-      'M ' + (x2 - r) + ' ' + y,
+      'M ' + mid + ' ' + y,
+      'L ' + (x2 - r) + ' ' + y,
       'A ' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + (y + r),
       'L ' + x2 + ' ' + (y2 - r),
       'A ' + r + ' ' + r + ' 0 0 1 ' + (x2 - r) + ' ' + y2,
@@ -147,21 +149,8 @@
       'A ' + r + ' ' + r + ' 0 0 1 ' + x + ' ' + (y2 - r),
       'L ' + x + ' ' + (y + r),
       'A ' + r + ' ' + r + ' 0 0 1 ' + (x + r) + ' ' + y,
-      'L ' + (x2 - r) + ' ' + y
+      'L ' + mid + ' ' + y
     ].join(' ');
-  }
-
-  // Path starts at top-right and runs clockwise. Purple lands near the
-  // bottom-right; blue is keyed to the top-left corner.
-  function colorStops(w, h, r) {
-    r = Math.max(0, Math.min(r, w / 2, h / 2));
-    const side = Math.max(0, w - 2 * r);
-    const tall = Math.max(0, h - 2 * r);
-    const arc = Math.PI * r / 2;
-    const peri = 2 * side + 2 * tall + 4 * arc;
-    const purple = (arc + tall + arc) / peri;
-    const topLeft = (arc + tall + arc + side + arc + tall + arc / 2) / peri;
-    return { purple: purple, topLeft: topLeft };
   }
 
   function layout() {
@@ -171,10 +160,9 @@
     if (!w || !h) return 0;
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     const r = RADIUS - STROKE / 2;
-    const d = roundedRectFromTopRight(STROKE / 2, STROKE / 2, w - STROKE, h - STROKE, r);
+    const d = roundedRectFromTop(STROKE / 2, STROKE / 2, w - STROKE, h - STROKE, r);
     segments.forEach(function (el) { el.setAttribute('d', d); });
     const len = segments[0].getTotalLength();
-    stops = colorStops(w - STROKE, h - STROKE, r);
     if (!playing) {
       segments.forEach(function (el) {
         el.style.strokeDasharray = '0 ' + len;
@@ -186,15 +174,12 @@
   }
 
   function paint(len, p) {
-    const holdPink = Math.min(0.14, stops.purple * 0.42);
-    const purpleAt = stops.purple;
-    const blueAt = Math.min(stops.topLeft, 0.9);
-    const visible = Math.min(Math.max(p, 0), TAIL);
-    const tailStart = Math.max(0, p) - visible;
-    const active = visible <= 0 ? 0 : Math.max(1, Math.min(COUNT, Math.round(COUNT * (visible / TAIL))));
+    const visible = p <= 0 ? 0 : Math.min(TAIL, TAIL * Math.min(1, p / 0.08));
+    const tailStart = p - visible;
+    const active = visible <= 0 ? 0 : COUNT;
     const segFrac = active ? visible / active : 0;
     let fade = 1;
-    if (p < 0.03) fade = p / 0.03;
+    if (p < 0.02) fade = p / 0.02;
     else if (p > 0.94) fade = Math.max(0, (1 - p) / 0.06);
 
     for (let i = 0; i < COUNT; i++) {
@@ -207,18 +192,17 @@
       const a0 = tailStart + segFrac * i;
       const a1 = tailStart + segFrac * (i + 1);
       const u = active === 1 ? 1 : i / (active - 1);
-      const along = (Math.max(0, a0) + a1) / 2;
-      const color = colorAt(along, holdPink, purpleAt, blueAt);
-      const span = Math.max(0, a1 - Math.max(0, a0)) * len;
-      const overlap = Math.max(3, span * 0.55);
-      el.style.strokeDasharray = (span + overlap) + ' ' + len;
-      el.style.strokeDashoffset = String(-Math.max(0, a0) * len);
+      const color = colorAt(p - (1 - u) * 0.22);
+      const span = Math.max(0, a1 - a0) * len;
+      const overlap = Math.max(3, span * 0.6);
+      let tip = 1;
+      if (u < 0.18) tip = 0.35 + 0.65 * (u / 0.18);
+      el.style.strokeDasharray = span + overlap + ' ' + len;
+      el.style.strokeDashoffset = String(-a0 * len);
       el.style.stroke = color;
-      el.style.strokeWidth = String(1.7 + 1.1 * Math.pow(u, 1.2));
-      el.style.opacity = String(fade * (0.5 + 0.5 * Math.pow(u, 0.7)));
-      el.style.filter = i >= active - 2
-        ? 'drop-shadow(0 0 ' + (2.4 + (i - (active - 2)) * 1.4) + 'px ' + color + ')'
-        : 'none';
+      el.style.strokeWidth = String(STROKE);
+      el.style.opacity = String(fade * tip);
+      el.style.filter = 'none';
     }
   }
 
