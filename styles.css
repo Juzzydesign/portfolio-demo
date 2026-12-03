@@ -97,42 +97,73 @@ a{color:inherit}
 
 .cs-plans{background:var(--color-surface-subtle);display:flex;justify-content:center;align-items:stretch;gap:20px;padding:67px 24px}
 .tier{font-family:'Figtree',var(--primitive-font-family-sans);width:282.66px;background:#fff;border-radius:16.77px;padding:19.16px;display:flex;flex-direction:column;gap:19.16px;box-shadow:0 2.4px 4.8px rgba(0,0,0,.04);color:#111;line-height:normal}
-.tier-featured{position:relative;border:1.8px solid #e4e4e6}
+.tier-featured{position:relative;overflow:visible;border:1.8px solid #e4e4e6}
 
-/* ---- Load animation: cards pop in one after another, then the Pro border animates ---- */
-@property --angle{syntax:'<angle>';initial-value:34deg;inherits:false} /* 34deg = top-right corner of the Pro card */
-.cs-plans{--pop-delay:.9s;--pop-stagger:.15s;--pop-dur:.5s}
-.tier{--i:0;opacity:0;animation:tier-pop var(--pop-dur) cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger))}
+/* ---- Load animation: cards rise in, then a comet paints the Pro border ----
+   Timing tokens are milliseconds so CSS and the border script share one clock.
+   0ms     heading is on screen; cards are hidden
+   500ms   Free starts rising in
+   660ms   Pro starts
+   820ms   Max starts
+   1460ms  last card lands
+   1640ms  comet leaves the top-right corner and paints clockwise at path speed
+   3840ms  trail is complete; comet fades; border stays purple
+*/
+.cs-plans{
+  --pop-delay:500;
+  --pop-stagger:160;
+  --pop-dur:640;
+  --pop-ease:cubic-bezier(.4,0,.2,1);
+  --lap-hold:180;
+  --lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + var(--lap-hold));
+  --lap-dur:2200;
+}
+.tier{
+  --i:0;
+  opacity:0;
+  transform:translateY(20px);
+  animation:tier-in calc(var(--pop-dur) * 1ms) var(--pop-ease) both;
+  animation-delay:calc((var(--pop-delay) + var(--i) * var(--pop-stagger)) * 1ms);
+}
+.tier-featured{
+  animation:
+    tier-in calc(var(--pop-dur) * 1ms) var(--pop-ease) both,
+    border-settle 1ms linear both;
+  animation-delay:
+    calc((var(--pop-delay) + var(--i) * var(--pop-stagger)) * 1ms),
+    calc((var(--lap-delay) + var(--lap-dur)) * 1ms);
+}
 .tier:nth-child(2){--i:1}
 .tier:nth-child(3){--i:2}
-@keyframes tier-pop{
-  from{opacity:0}
-  to{opacity:1}
-}
-/* border: one comet travels clockwise once around the grey border, shifting blue to pink to purple, and ends at the top-right as a solid purple border */
-@property --c{syntax:'<color>';initial-value:#6fb4ee;inherits:false}
-.cs-plans{--lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + .8s);--lap-dur:3.3s}
-.tier-featured{animation:tier-pop var(--pop-dur) cubic-bezier(.4,0,.2,1) both,border-settle .6s ease forwards;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger)),calc(var(--lap-delay) + var(--lap-dur))}
-.tier-featured::after{
-  content:"";position:absolute;inset:-1.8px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;
-  background:conic-gradient(from var(--angle),transparent 0deg,transparent 290deg,var(--c) 360deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  animation:comet-in .4s ease forwards,border-spin var(--lap-dur) cubic-bezier(.45,0,.55,1) forwards,comet-out .6s ease forwards;
-  animation-delay:var(--lap-delay),var(--lap-delay),calc(var(--lap-delay) + var(--lap-dur))
-}
-@keyframes comet-in{to{opacity:1}}
-@keyframes comet-out{from{opacity:1}to{opacity:0}}
-@keyframes border-spin{ /* one clockwise lap, colour shifts blue to pink to purple */
-  0%{--angle:34deg;--c:#6fb4ee}
-  50%{--c:#ee6fc6}
-  100%{--angle:394deg;--c:#9a8ff5}
+@keyframes tier-in{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
 }
 @keyframes border-settle{to{border-color:#9a8ff5}}
+
+.tier-trace{
+  position:absolute;
+  top:-1.8px;left:-1.8px;
+  width:calc(100% + 3.6px);height:calc(100% + 3.6px);
+  display:block;overflow:visible;pointer-events:none;z-index:1;
+}
+.tier-trace path{
+  fill:none;
+  stroke-linejoin:round;
+}
+.tier-trace-trail{stroke:#9a8ff5;stroke-width:2.2}
+.tier-trace-tail,.tier-trace-mid,.tier-trace-head{stroke-linecap:round;opacity:0}
+.tier-trace-tail{stroke:#9a8ff5;stroke-width:1.8}
+.tier-trace-mid{stroke:#ee6fc6;stroke-width:2}
+.tier-trace-head{
+  stroke:#6fb4ee;
+  stroke-width:2.2;
+  filter:drop-shadow(0 0 3px #6fb4ee);
+}
 @media (prefers-reduced-motion:reduce){
-  .tier,.tier-featured{opacity:1;animation:none}
+  .tier,.tier-featured{opacity:1;transform:none;animation:none}
   .tier-featured{border-color:#9a8ff5}
-  .tier-featured::after{display:none}
+  .tier-trace{display:none}
 }
 .tier-name{font-size:20.36px;font-weight:700}
 .tier-desc{font-size:14.37px;margin-top:3.59px}

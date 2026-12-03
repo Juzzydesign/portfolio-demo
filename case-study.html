@@ -39,6 +39,12 @@
       </ul>
     </article>
     <article class="tier tier-featured">
+      <svg class="tier-trace" aria-hidden="true">
+        <path class="tier-trace-trail"/>
+        <path class="tier-trace-tail"/>
+        <path class="tier-trace-mid"/>
+        <path class="tier-trace-head"/>
+      </svg>
       <div><h2 class="tier-name">Pro</h2><p class="tier-desc">For everyday fitness</p></div>
       <div><p class="tier-price"><b>$16</b> <span>/ month</span></p><p class="tier-note">Pause or cancel anytime</p></div>
       <a class="tier-cta" href="#">Try Thrive</a>
@@ -68,5 +74,115 @@
 </main>
 
 <footer class="band foot"><div class="col"><p>© 2026 Storyline Design by <a href="https://www.linkedin.com/in/justine-montgomery/" target="_blank" rel="noopener">Justine Montgomery</a></p></div></footer>
+<script>
+(function () {
+  const plans = document.querySelector('.cs-plans');
+  const card = document.querySelector('.tier-featured');
+  const svg = card && card.querySelector('.tier-trace');
+  if (!plans || !card || !svg) return;
+
+  const trail = svg.querySelector('.tier-trace-trail');
+  const comets = [
+    { el: svg.querySelector('.tier-trace-tail'), frac: 0.12 },
+    { el: svg.querySelector('.tier-trace-mid'), frac: 0.07 },
+    { el: svg.querySelector('.tier-trace-head'), frac: 0.03 }
+  ];
+  const RADIUS = 16.77;
+  const STROKE = 1.8;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let finished = reduce;
+  let playing = false;
+
+  function token(name) {
+    return parseFloat(getComputedStyle(plans).getPropertyValue(name)) || 0;
+  }
+
+  function roundedRectFromTopRight(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    const x2 = x + w;
+    const y2 = y + h;
+    return [
+      'M ' + (x2 - r) + ' ' + y,
+      'A ' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + (y + r),
+      'L ' + x2 + ' ' + (y2 - r),
+      'A ' + r + ' ' + r + ' 0 0 1 ' + (x2 - r) + ' ' + y2,
+      'L ' + (x + r) + ' ' + y2,
+      'A ' + r + ' ' + r + ' 0 0 1 ' + x + ' ' + (y2 - r),
+      'L ' + x + ' ' + (y + r),
+      'A ' + r + ' ' + r + ' 0 0 1 ' + (x + r) + ' ' + y,
+      'L ' + (x2 - r) + ' ' + y
+    ].join(' ');
+  }
+
+  function layout() {
+    const w = card.offsetWidth;
+    const h = card.offsetHeight;
+    if (!w || !h) return 0;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    const d = roundedRectFromTopRight(
+      STROKE / 2,
+      STROKE / 2,
+      w - STROKE,
+      h - STROKE,
+      RADIUS - STROKE / 2
+    );
+    trail.setAttribute('d', d);
+    comets.forEach(function (c) { c.el.setAttribute('d', d); });
+    const len = trail.getTotalLength();
+    trail.style.strokeDasharray = String(len);
+    comets.forEach(function (c) {
+      c.el.style.strokeDasharray = (len * c.frac) + ' ' + len;
+    });
+    if (finished) {
+      trail.style.strokeDashoffset = '0';
+      comets.forEach(function (c) { c.el.style.opacity = '0'; });
+    } else if (!playing) {
+      trail.style.strokeDashoffset = String(len);
+      comets.forEach(function (c) {
+        c.el.style.strokeDashoffset = '0';
+        c.el.style.opacity = '0';
+      });
+    }
+    return len;
+  }
+
+  function play(len) {
+    if (reduce || !len || !trail.animate || playing || finished) return;
+    playing = true;
+    const lapDelay = token('--pop-delay') + 2 * token('--pop-stagger') + token('--pop-dur') + token('--lap-hold');
+    const lapDur = token('--lap-dur');
+
+    trail.animate(
+      [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+      { duration: lapDur, delay: lapDelay, fill: 'forwards', easing: 'linear' }
+    );
+
+    comets.forEach(function (c) {
+      const anim = c.el.animate(
+        [
+          { strokeDashoffset: 0, opacity: 0, offset: 0 },
+          { strokeDashoffset: -len * 0.04, opacity: 1, offset: 0.04 },
+          { strokeDashoffset: -len * 0.9, opacity: 1, offset: 0.9 },
+          { strokeDashoffset: -len, opacity: 0, offset: 1 }
+        ],
+        { duration: lapDur, delay: lapDelay, fill: 'forwards', easing: 'linear' }
+      );
+      anim.onfinish = function () { finished = true; playing = false; };
+    });
+  }
+
+  function start() {
+    play(layout());
+  }
+
+  const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  ready.then(function () {
+    requestAnimationFrame(function () { requestAnimationFrame(start); });
+  });
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(function () { layout(); }).observe(card);
+  }
+})();
+</script>
 </body>
 </html>
