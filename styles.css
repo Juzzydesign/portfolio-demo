@@ -101,14 +101,13 @@ a{color:inherit}
 
 /* ---- Load animation: cards pop in one after another, then the Pro border animates ---- */
 @property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
-.cs-plans{--pop-delay:1s;--pop-stagger:.18s;--pop-dur:.6s}
-.tier{--i:0;opacity:0;animation:tier-pop var(--pop-dur) cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger))}
+.cs-plans{--pop-delay:.8s;--pop-stagger:.18s;--pop-dur:.4s}
+.tier{--i:0;opacity:0;animation:tier-pop var(--pop-dur) ease-out both;animation-delay:calc(var(--pop-delay) + var(--i) * var(--pop-stagger))}
 .tier:nth-child(2){--i:1}
 .tier:nth-child(3){--i:2}
 @keyframes tier-pop{
-  from{opacity:0;transform:translateY(28px) scale(.94)}
-  60%{opacity:1;transform:translateY(-4px) scale(1.01)}
-  to{opacity:1;transform:none}
+  from{opacity:0}
+  to{opacity:1}
 }
 /* animated gradient border: pink, blue and purple travelling around the Pro card, starts once all cards are in */
 .tier-featured::after{
