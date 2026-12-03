@@ -106,8 +106,8 @@ a{color:inherit}
    450ms   Pro starts
    600ms   Max starts
    1300ms  last card lands
-   1700ms  after a 400ms hold, a short blue band leaves the top edge
-           and travels clockwise (linear, 2400ms), shifting to pink
+   1700ms  after a 400ms hold, a blue band grows from the top-left
+           across the top and travels clockwise (linear, 2400ms) to pink
    4100ms  lap ends; border eases to purple
 */
 .cs-plans{
