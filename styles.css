@@ -100,20 +100,19 @@ a{color:inherit}
 .tier-featured{position:relative;overflow:visible;border:2px solid #e4e4e6}
 
 @property --pro-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --pro-seg{syntax:"<color>";inherits:false;initial-value:#e4e4e6}
 @property --pro-ring{syntax:"<color>";inherits:false;initial-value:#e4e4e6}
-@property --pro-head{syntax:"<color>";inherits:false;initial-value:#e4e4e6}
-@property --pro-mid{syntax:"<color>";inherits:false;initial-value:#e4e4e6}
-@property --pro-tail{syntax:"<color>";inherits:false;initial-value:#e4e4e6}
 
-/* ---- Load animation: cards rise in, then a colour band laps the Pro border ----
+/* ---- Load animation: cards rise in, then one colour laps the Pro border ----
+   Matches social-examples / animation.mp4: a single hue at a time,
+   starting at the top-right, clockwise, 5s linear.
    0ms     heading is on screen; cards are hidden
    300ms   Free starts rising in
    450ms   Pro starts
    600ms   Max starts
    1300ms  last card lands
-   1700ms  after a 400ms hold, a blue→pink→purple band starts at the
-           top-right and travels clockwise (linear, 2400ms)
-   4100ms  lap ends; the full border is purple
+   1700ms  after a 400ms hold, a blue band starts at the top-right
+   ~6700ms lap ends; the full border is purple
 */
 .cs-plans{
   --pop-delay:300;
@@ -122,8 +121,8 @@ a{color:inherit}
   --pop-ease:cubic-bezier(.4,0,.2,1);
   --lap-hold:400;
   --lap-delay:calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + var(--lap-hold));
-  --lap-dur:2400;
-  --settle-dur:280;
+  --lap-dur:5000;
+  --settle-dur:400;
 }
 .tier{
   --i:0;
@@ -158,13 +157,11 @@ a{color:inherit}
   padding:2px;
   pointer-events:none;
   background:conic-gradient(
-    in oklab
-    from calc(-15deg + var(--pro-angle)) at 50% 50%,
+    from calc(-45deg + var(--pro-angle)) at 50% 50%,
     var(--pro-ring) 0deg,
-    var(--pro-tail) 12deg,
-    var(--pro-mid) 28deg,
-    var(--pro-head) 46deg,
-    var(--pro-ring) 60deg,
+    var(--pro-seg) 22deg,
+    var(--pro-seg) 68deg,
+    var(--pro-ring) 90deg,
     var(--pro-ring) 360deg
   );
   -webkit-mask:
@@ -179,31 +176,13 @@ a{color:inherit}
   animation-delay:calc(var(--lap-delay) * 1ms);
 }
 @keyframes pro-band{
-  0%{
-    --pro-angle:0deg;
-    --pro-ring:#e4e4e6;
-    --pro-head:#e4e4e6;
-    --pro-mid:#e4e4e6;
-    --pro-tail:#e4e4e6;
-  }
-  5%{
-    --pro-head:#4da3ff;
-    --pro-mid:#ff5cad;
-    --pro-tail:#c084fc;
-  }
-  86%{
-    --pro-ring:#e4e4e6;
-    --pro-head:#4da3ff;
-    --pro-mid:#ff5cad;
-    --pro-tail:#c084fc;
-  }
-  100%{
-    --pro-angle:360deg;
-    --pro-ring:#9d8cff;
-    --pro-head:#9d8cff;
-    --pro-mid:#9d8cff;
-    --pro-tail:#9d8cff;
-  }
+  0%{--pro-angle:0deg;--pro-seg:#e4e4e6;--pro-ring:#e4e4e6}
+  8%{--pro-seg:#4da3ff}
+  28%{--pro-seg:#4da3ff}
+  48%{--pro-seg:#ff5cad}
+  68%{--pro-seg:#ff5cad}
+  82%{--pro-seg:#9d8cff;--pro-ring:#e4e4e6}
+  100%{--pro-angle:360deg;--pro-seg:#9d8cff;--pro-ring:#9d8cff}
 }
 @media (prefers-reduced-motion:reduce){
   .tier,.tier-featured{opacity:1;transform:none;animation:none}
