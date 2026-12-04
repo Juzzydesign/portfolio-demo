@@ -1,116 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Justine Montgomery — Design Systems Designer</title>
-<meta name="description" content="Portfolio of Justine Montgomery, a Design Systems Designer with 10 years of experience in product design.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Justine Montgomery – Design Systems Designer</title>
+  <meta name="description" content="Justine Montgomery is a Design Systems Designer with 10 years of experience in product design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="band">
-  <div class="col nav-inner">
-    <a class="name" href="#top">Justine Montgomery</a>
-    <a class="email" href="mailto:justine@email.com">justine@email.com</a>
-  </div>
-</header>
-
-<main id="top">
-  <section class="band hero">
-    <div class="col hero-inner">
-      <p class="eyebrow">Design Systems</p>
-      <p class="lead">I've spent the last 10 years working across digital products and design systems. My focus is on building scalable systems and developing processes that help product teams adopt and use their system effectively.</p>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__name" href="/">Justine Montgomery</a>
+      <a class="nav__email" href="mailto:justine@email.com">justine@email.com</a>
     </div>
-  </section>
+  </header>
 
-  <div class="band section-header"><div class="col"><h2>Case studies</h2></div></div>
+  <main class="frame">
+    <section class="hero">
+      <h1 class="sr-only">Justine Montgomery, Design Systems Designer</h1>
+      <div class="hero__inner">
+        <p class="hero__label">Design Systems</p>
+        <p class="hero__text">I've spent the last 10 years working across digital products and design systems. My focus is on building scalable systems and developing processes that help product teams adopt and use their system effectively.</p>
+      </div>
+    </section>
 
-  <section class="band" aria-label="Case studies">
-    <div class="col cases">
-      <article class="card">
-        <div class="thumb thumb-pink" aria-hidden="true">
-          <div class="plan">
-            <div class="plan-top">
-              <div class="plan-head">
-                <p class="plan-name">Pro</p>
-                <p class="plan-desc">For everyday fitness</p>
+    <section aria-labelledby="case-studies">
+      <h2 class="section-header" id="case-studies">Case studies</h2>
+      <div class="cases">
+        <article class="card">
+          <div class="card__media card__media--pink">
+            <div class="plan" aria-hidden="true">
+              <div class="plan__head">
+                <p class="plan__name">Pro</p>
+                <p class="plan__desc">For everyday fitness</p>
               </div>
-              <div>
-                <p class="plan-price"><b>$16</b><span>/ month</span></p>
-                <p class="plan-note">Pause or cancel anytime</p>
-              </div>
+              <div class="plan__price"><span class="plan__amount">$16</span><span class="plan__period">/ month</span></div>
+              <p class="plan__note">Pause or cancel anytime</p>
+              <span class="plan__cta">Try Thrive</span>
             </div>
-            <span class="plan-btn">Try Thrive</span>
           </div>
-        </div>
-        <div class="card-body">
-          <div class="card-copy">
-            <h3>Partnering with Subscriptions to build a reusable PlanCard pattern</h3>
-            <p class="desc">I collaborated with Subscriptions to create a reusable PlanCard pattern and a few recommended-state options we could A/B test.</p>
+          <div class="card__body">
+            <h3 class="card__title">Bringing subscription tokens and patterns into the design system</h3>
+            <p class="card__desc">I collaborated with Subscriptions to create a reusable PlanCard pattern and a few recommended-state options we could A/B test.</p>
+            <a class="btn" href="#">Read case study</a>
           </div>
-          <a class="btn" href="case-study.html">Read case study</a>
-        </div>
-      </article>
+        </article>
 
-      <article class="card">
-        <div class="thumb thumb-lime" aria-hidden="true">
-          <div class="pv">
-            <div class="pv-head">
-              <div>
-                <p class="pv-title">Payment volume</p>
-                <p class="pv-total"><b>$19.5K</b><span class="chip"><span>↑</span><span>12.4%</span></span><span class="vs">vs previous 7 days</span></p>
+        <article class="card">
+          <div class="card__media card__media--lime">
+            <div class="pulse" aria-hidden="true">
+              <div class="pulse__head">
+                <div>
+                  <p class="pulse__title">Payment volume</p>
+                  <p class="pulse__total"><strong>$19.5K</strong><span class="pulse__chip">↑ 12.4%</span><span class="pulse__vs">vs previous 7 days</span></p>
+                </div>
+                <span class="pulse__select">Last 7 days
+                  <svg width="5" height="3" viewBox="0 0 5 3" fill="none"><path d="M.4.4 2.3 2.3 4.2.4" stroke="#14231d" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
               </div>
-              <span class="select">Last 7 days
-                <svg width="4.586" height="2.293" viewBox="0 0 8 4" fill="none" aria-hidden="true"><path d="M.5.5 4 3.5 7.5.5" stroke="#14231d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
+              <svg class="chart" viewBox="0 0 229.3 125.7" aria-hidden="true" focusable="false">
+<rect x="23.85" y="109.73" width="205.47" height="0.688" fill="#cbd7d0"/>
+<text x="18.35" y="110.08" text-anchor="end" dominant-baseline="middle">$0</text>
+<rect x="23.85" y="86.91" width="205.47" height="0.459" fill="#e8eeea"/>
+<text x="18.35" y="87.25999999999999" text-anchor="end" dominant-baseline="middle">$1K</text>
+<rect x="23.85" y="63.98" width="205.47" height="0.459" fill="#e8eeea"/>
+<text x="18.35" y="64.33" text-anchor="end" dominant-baseline="middle">$2K</text>
+<rect x="23.85" y="41.05" width="205.47" height="0.459" fill="#e8eeea"/>
+<text x="18.35" y="41.4" text-anchor="end" dominant-baseline="middle">$3K</text>
+<rect x="23.85" y="18.12" width="205.47" height="0.459" fill="#e8eeea"/>
+<text x="18.35" y="18.470000000000002" text-anchor="end" dominant-baseline="middle">$4K</text>
+<rect x="30.73" y="57.33" width="15.59" height="17.43" rx="1.835" fill="#79c6a6"/>
+<path d="M30.73 110.08V77.52a1.835 1.835 0 0 1 1.835 -1.835h11.92a1.835 1.835 0 0 1 1.835 1.835V110.08z" fill="#1f5c4a"/>
+<text x="38.53" y="119.2" text-anchor="middle" dominant-baseline="middle">Mon</text>
+<rect x="60.08" y="68.79" width="15.59" height="24.31" rx="1.835" fill="#79c6a6"/>
+<path d="M60.08 110.06V95.84a1.835 1.835 0 0 1 1.835 -1.835h11.92a1.835 1.835 0 0 1 1.835 1.835V110.06z" fill="#1f5c4a"/>
+<text x="67.88" y="119.2" text-anchor="middle" dominant-baseline="middle">Tue</text>
+<rect x="89.44" y="37.61" width="15.59" height="21.1" rx="1.835" fill="#79c6a6"/>
+<path d="M89.44 110.07V61.46a1.835 1.835 0 0 1 1.835 -1.835h11.92a1.835 1.835 0 0 1 1.835 1.835V110.07z" fill="#1f5c4a"/>
+<text x="97.24" y="119.2" text-anchor="middle" dominant-baseline="middle">Wed</text>
+<rect x="118.79" y="20.64" width="15.59" height="19.72" rx="1.835" fill="#79c6a6"/>
+<path d="M118.79 110.08V43.12a1.835 1.835 0 0 1 1.835 -1.835h11.92a1.835 1.835 0 0 1 1.835 1.835V110.08z" fill="#1f5c4a"/>
+<text x="126.59" y="119.2" text-anchor="middle" dominant-baseline="middle">Thu</text>
+<rect x="148.14" y="50.45" width="15.59" height="22.01" rx="1.835" fill="#79c6a6"/>
+<path d="M148.14 110.07V75.21a1.835 1.835 0 0 1 1.835 -1.835h11.92a1.835 1.835 0 0 1 1.835 1.835V110.07z" fill="#1f5c4a"/>
+<text x="155.94" y="119.2" text-anchor="middle" dominant-baseline="middle">Fri</text>
+<rect x="177.50" y="59.16" width="15.59" height="21.1" rx="1.835" fill="#79c6a6"/>
+<path d="M177.50 110.06V83.00a1.835 1.835 0 0 1 1.835 -1.835h11.92a1.835 1.835 0 0 1 1.835 1.835V110.06z" fill="#1f5c4a"/>
+<text x="185.30" y="119.2" text-anchor="middle" dominant-baseline="middle">Sat</text>
+<rect x="206.85" y="28.44" width="15.59" height="24.31" rx="1.835" fill="#79c6a6"/>
+<path d="M206.85 110.07V55.49a1.835 1.835 0 0 1 1.835 -1.835h11.92a1.835 1.835 0 0 1 1.835 1.835V110.07z" fill="#1f5c4a"/>
+<text x="214.65" y="119.2" text-anchor="middle" dominant-baseline="middle">Sun</text>
+</svg>
+              <p class="pulse__legend">
+                <span><i style="background:#1f5c4a"></i>Successful <b>$12.7K</b></span>
+                <span><i style="background:#79c6a6"></i>Pending <b>$6.8K</b></span>
+              </p>
             </div>
-            <svg class="chart" viewBox="0 0 229.317 125.665" width="229.317" height="125.665" role="img" aria-label="Stacked bar chart of payment volume by day, successful and pending"><rect x="23.85" y="109.73" width="205.47" height="0.688" fill="#cbd7d0"/><text x="18.35" y="110.07" text-anchor="end" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">$0</text><rect x="23.85" y="86.91" width="205.47" height="0.459" fill="#e8eeea"/><text x="18.35" y="87.14" text-anchor="end" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">$1K</text><rect x="23.85" y="63.98" width="205.47" height="0.459" fill="#e8eeea"/><text x="18.35" y="64.21" text-anchor="end" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">$2K</text><rect x="23.85" y="41.05" width="205.47" height="0.459" fill="#e8eeea"/><text x="18.35" y="41.28" text-anchor="end" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">$3K</text><rect x="23.85" y="18.12" width="205.47" height="0.459" fill="#e8eeea"/><text x="18.35" y="18.35" text-anchor="end" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">$4K</text><rect x="30.73" y="57.33" width="15.594" height="17.428" rx="1.835" fill="#79c6a6"/><path d="M30.73 110.077V77.515a1.835 1.835 0 0 1 1.835 -1.835H44.489a1.835 1.835 0 0 1 1.835 1.835V110.077Z" fill="#1f5c4a"/><text x="38.53" y="119.25" text-anchor="middle" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">Mon</text><rect x="60.08" y="68.79" width="15.594" height="24.308" rx="1.835" fill="#79c6a6"/><path d="M60.08 110.06200000000001V95.845a1.835 1.835 0 0 1 1.835 -1.835H73.839a1.835 1.835 0 0 1 1.835 1.835V110.06200000000001Z" fill="#1f5c4a"/><text x="67.88" y="119.25" text-anchor="middle" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">Tue</text><rect x="89.43" y="37.61" width="15.594" height="21.097" rx="1.835" fill="#79c6a6"/><path d="M89.43 110.07000000000001V61.455000000000005a1.835 1.835 0 0 1 1.835 -1.835H103.18900000000001a1.835 1.835 0 0 1 1.835 1.835V110.07000000000001Z" fill="#1f5c4a"/><text x="97.23" y="119.25" text-anchor="middle" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">Wed</text><rect x="118.79" y="20.64" width="15.594" height="19.721" rx="1.835" fill="#79c6a6"/><path d="M118.79 110.075V43.115a1.835 1.835 0 0 1 1.835 -1.835H132.549a1.835 1.835 0 0 1 1.835 1.835V110.075Z" fill="#1f5c4a"/><text x="126.59" y="119.25" text-anchor="middle" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">Thu</text><rect x="148.14" y="50.45" width="15.594" height="22.014" rx="1.835" fill="#79c6a6"/><path d="M148.14 110.071V75.21499999999999a1.835 1.835 0 0 1 1.835 -1.835H161.89899999999997a1.835 1.835 0 0 1 1.835 1.835V110.071Z" fill="#1f5c4a"/><text x="155.94" y="119.25" text-anchor="middle" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">Fri</text><rect x="177.49" y="59.16" width="15.594" height="21.097" rx="1.835" fill="#79c6a6"/><path d="M177.49 110.064V83.005a1.835 1.835 0 0 1 1.835 -1.835H191.249a1.835 1.835 0 0 1 1.835 1.835V110.064Z" fill="#1f5c4a"/><text x="185.29" y="119.25" text-anchor="middle" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">Sat</text><rect x="206.84" y="28.44" width="15.594" height="24.308" rx="1.835" fill="#79c6a6"/><path d="M206.84 110.072V55.495a1.835 1.835 0 0 1 1.835 -1.835H220.599a1.835 1.835 0 0 1 1.835 1.835V110.072Z" fill="#1f5c4a"/><text x="214.64" y="119.25" text-anchor="middle" dominant-baseline="central" font-size="5.504" font-weight="500" fill="#667a71">Sun</text></svg>
-            <p class="legend">
-              <span><i class="sw sw-s"></i>Successful <b>$12.7K</b></span>
-              <span><i class="sw sw-p"></i>Pending <b>$6.8K</b></span>
-            </p>
           </div>
-        </div>
-        <div class="card-body">
-          <div class="card-copy">
-            <h3>Building a shared token layer for Pulse's Dashboard charts</h3>
-            <p class="desc">I created a token system for the Pulse Dashboard charts refresh so Successful and Pending could restyle without hardcoded greens.</p>
+          <div class="card__body">
+            <h3 class="card__title">Building a shared token layer for Pulse's Dashboard charts</h3>
+            <p class="card__desc">I created a token system for the Pulse Dashboard charts refresh so Successful and Pending could restyle without hardcoded greens.</p>
+            <a class="btn" href="#">Read case study</a>
           </div>
-          <a class="btn" href="#">Read case study</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="about">
+      <h2 class="section-header" id="about">A little bit about me</h2>
+      <div class="about">
+        <div class="about__text">
+          <p>I'm a Design Systems Designer with 10 years of experience in product design. I enjoy working at the intersection of design and engineering, turning complex problems into simple, reusable foundations that help teams work more consistently and efficiently.</p>
+          <p>My work spans design tokens, component libraries, accessibility, and design-code parity. I'm particularly interested in the people and processes behind successful systems, like helping teams adopt, contribute to, and evolve them over time.</p>
         </div>
-      </article>
-    </div>
-  </section>
-
-  <div class="band section-header"><div class="col"><h2>A little bit about me</h2></div></div>
-
-  <section class="band" aria-label="About">
-    <div class="col about">
-      <div class="about-text">
-        <p>I'm a Design Systems Designer with 10 years of experience in product design. I enjoy working at the intersection of design and engineering, turning complex problems into simple, reusable foundations that help teams work more consistently and efficiently.</p>
-        <p>My work spans design tokens, component libraries, accessibility, and design-code parity. I'm particularly interested in the people and processes behind successful systems, like helping teams adopt, contribute to, and evolve them over time.</p>
-        <div class="about-actions">
-          <a class="btn btn-sm" href="#">Download CV</a>
-          <a class="li" href="https://www.linkedin.com/in/justine-montgomery/" target="_blank" rel="noopener" aria-label="Justine on LinkedIn">
-            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#000"/><path fill="#fff" d="M5.9 12.2h4.2V26H5.9zM8 5.6a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM12.8 12.2h4v1.9c.6-1.1 2-2.2 4.2-2.2 4.300 0 5.100 2.800 5.100 6.500V26h-4.200v-6.900c0-1.700 0-3.800-2.300-3.800s-2.600 1.800-2.600 3.700V26h-4.200z"/></svg>
+        <picture class="about__img">
+          <source media="(max-width: 640px)" srcset="assets/Mobile/Image/Me.png" width="342" height="174">
+          <img src="assets/Web/Image/Me.png" width="249" height="323" alt="Portrait of Justine Montgomery in a halftone blue and pink treatment">
+        </picture>
+        <div class="about__actions">
+          <a class="btn btn--sm" href="#">Download CV</a>
+          <a class="social" href="https://www.linkedin.com/in/justine-montgomery/" target="_blank" rel="noopener" aria-label="Justine Montgomery on LinkedIn">
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 4a2 2 0 0 1 2-2h24a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4Zm6.2 8.2v12.3h3.8V12.2H8.2Zm1.9-5.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Zm4.1 5.8v12.3H18v-6.1c0-1.6.7-2.6 2-2.6 1.2 0 1.8.9 1.8 2.6v6.1h3.8v-7c0-3-1.5-4.5-3.8-4.5-1.5 0-2.5.8-3 1.6v-1.4h-3.6Z"/></svg>
           </a>
         </div>
       </div>
-      <picture class="portrait">
-        <source media="(max-width: 760px)" srcset="assets/Mobile/Image/Me.png">
-        <img src="assets/Web/Image/Me.png" alt="Portrait of Justine Montgomery" width="249" height="323">
-      </picture>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
-<footer class="band foot">
-  <div class="col">
+  <footer class="footer">
     <p>© 2026 Storyline Design by <a href="https://www.linkedin.com/in/justine-montgomery/" target="_blank" rel="noopener">Justine Montgomery</a></p>
-  </div>
-</footer>
+  </footer>
 </body>
 </html>
