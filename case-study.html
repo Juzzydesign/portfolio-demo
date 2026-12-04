@@ -3,70 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bringing subscription tokens and patterns into the system — Justine Montgomery</title>
-<meta name="description" content="Case study: bringing subscription tokens and patterns into the system at Thrive.">
+<title>Bringing subscription tokens and patterns into the design system — Justine Montgomery</title>
+<meta name="description" content="Case study: how Justine Montgomery brought subscription tokens and patterns into the Thrive design system.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Inter:wght@400;500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="band nav"><div class="col nav-inner nav-inner-case">
-  <a class="back" href="index.html" aria-label="Back to all case studies">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-  </a>
-  <a class="email" href="mailto:justine@email.com">justine@email.com</a>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="#9a9aa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  </defs>
+</svg>
 
-<main id="top">
-<section class="band"><div class="col cs-head">
-  <h1>Bringing subscription tokens and patterns into the system</h1>
-  <p class="cs-intro">Thrive is a consumer fitness platform with 6 million members, mixing on-demand classes, live sessions, and 1:1 coaching.</p>
-</div></section>
+<header class="band">
+  <div class="col nav-inner cs-nav">
+    <a class="back" href="index.html" aria-label="Back to portfolio">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    </a>
+    <a class="email" href="mailto:justine@email.com">justine@email.com</a>
+  </div>
+</header>
 
-<section class="band" aria-label="Plan cards"><div class="col cs-plans">
-    <article class="tier">
-      <div><h2 class="tier-name">Free</h2><p class="tier-desc">Try Thrive</p></div>
-      <div><p class="tier-price"><b>$0</b> <span>/ month</span></p><p class="tier-note">Pause or cancel anytime</p></div>
-      <a class="tier-cta" href="#">Try Thrive</a>
-      <ul class="tier-features">
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>500+ on-demand classes</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Progress tracking</span></li>
-        <li class="off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>New weekly classes</span></li>
-        <li class="off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Offline downloads</span></li>
-        <li class="off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Live sessions</span></li>
-        <li class="off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>1:1 Coaching</span></li>
-      </ul>
-    </article>
-    <article class="tier tier-featured">
-      <div><h2 class="tier-name">Pro</h2><p class="tier-desc">For everyday fitness</p></div>
-      <div><p class="tier-price"><b>$16</b> <span>/ month</span></p><p class="tier-note">Pause or cancel anytime</p></div>
-      <a class="tier-cta" href="#">Try Thrive</a>
-      <ul class="tier-features">
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>500+ on-demand classes</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Progress tracking</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>New weekly classes</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Offline downloads</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live sessions</span></li>
-        <li class="off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>1:1 Coaching</span></li>
-      </ul>
-    </article>
-    <article class="tier">
-      <div><h2 class="tier-name">Max</h2><p class="tier-desc">Personal training</p></div>
-      <div><p class="tier-price"><b>$29</b> <span>/ month</span></p><p class="tier-note">Pause or cancel anytime</p></div>
-      <a class="tier-cta" href="#">Try Thrive</a>
-      <ul class="tier-features">
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>500+ on-demand classes</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Progress tracking</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>New weekly classes</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Offline downloads</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live sessions</span></li>
-        <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1:1 Coaching</span></li>
-      </ul>
-    </article>
-</div></section>
+<main>
+  <section class="band" aria-labelledby="title">
+    <div class="col cs-intro">
+      <h1 id="title">Bringing subscription tokens and patterns into the design system</h1>
+      <p>Thrive is a consumer fitness platform with 6 million members, mixing on-demand classes, live sessions, and 1:1 coaching.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Subscription plans">
+    <div class="col cs-plans">
+      <article class="tier">
+        <div class="pc-head"><p class="pc-name">Free</p><p class="pc-tag">Try Thrive</p></div>
+        <div class="pc-price-wrap">
+          <p class="pc-price"><b>$0</b><span>/ month</span></p>
+          <p class="pc-note">Pause or cancel anytime</p>
+        </div>
+        <a class="pc-btn" href="#">Try Thrive</a>
+        <ul class="pc-features">
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>500+ on-demand classes</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>Progress tracking</li>
+          <li class="off"><svg aria-hidden="true"><use href="#i-x"/></svg>New weekly classes</li>
+          <li class="off"><svg aria-hidden="true"><use href="#i-x"/></svg>Offline downloads</li>
+          <li class="off"><svg aria-hidden="true"><use href="#i-x"/></svg>Live sessions</li>
+          <li class="off"><svg aria-hidden="true"><use href="#i-x"/></svg>1:1 Coaching</li>
+        </ul>
+      </article>
+      <article class="tier tier-featured">
+        <div class="pc-head"><p class="pc-name">Pro</p><p class="pc-tag">For everyday fitness</p></div>
+        <div class="pc-price-wrap">
+          <p class="pc-price"><b>$16</b><span>/ month</span></p>
+          <p class="pc-note">For everyday fitness</p>
+        </div>
+        <a class="pc-btn" href="#">Try Thrive</a>
+        <ul class="pc-features">
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>500+ on-demand classes</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>Progress tracking</li>
+          <li class="big"><svg aria-hidden="true"><use href="#i-check"/></svg>New weekly classes</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>Offline downloads</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>Live sessions</li>
+          <li class="off"><svg aria-hidden="true"><use href="#i-x"/></svg>1:1 Coaching</li>
+        </ul>
+      </article>
+      <article class="tier">
+        <div class="pc-head"><p class="pc-name">Max</p><p class="pc-tag">Personal training</p></div>
+        <div class="pc-price-wrap">
+          <p class="pc-price"><b>$29</b><span>/ month</span></p>
+          <p class="pc-note">Pause or cancel anytime</p>
+        </div>
+        <a class="pc-btn" href="#">Try Thrive</a>
+        <ul class="pc-features">
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>500+ on-demand classes</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>Progress tracking</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>New weekly classes</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>Offline downloads</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>Live sessions</li>
+          <li class=""><svg aria-hidden="true"><use href="#i-check"/></svg>1:1 Coaching</li>
+        </ul>
+      </article>
+    </div>
+  </section>
 </main>
 
-<footer class="band foot"><div class="col"><p>© 2026 Storyline Design by <a href="https://www.linkedin.com/in/justine-montgomery/" target="_blank" rel="noopener">Justine Montgomery</a></p></div></footer>
+<footer class="band foot">
+  <div class="col">
+    <p>© 2026 Storyline Design by <a href="https://www.linkedin.com/in/justine-montgomery/" target="_blank" rel="noopener">Justine Montgomery</a></p>
+  </div>
+</footer>
 </body>
 </html>

@@ -310,3 +310,176 @@ a { color: inherit; }
   .portrait img { width: 100%; height: auto; max-width: 342px; }
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+/* Case study page */
+.cs-nav { padding: 0 105px; }
+.back { display: inline-flex; line-height: 0; color: var(--color-text-primary); border-radius: 4px; }
+.back:focus-visible { outline: 3px solid #8e7cf8; outline-offset: 4px; }
+.cs-intro { padding: 46px 105px 43px; }
+.cs-intro h1 {
+  width: 528px;
+  max-width: 100%;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 44px;
+}
+.cs-intro p {
+  width: 496px;
+  max-width: 100%;
+  margin-top: 18px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+.cs-plans {
+  min-height: 551px;
+  padding: 67px 24px;
+  background: var(--color-surface-subtle);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+}
+.tier {
+  --i: 0;
+  width: 282.66px;
+  max-width: 100%;
+  padding: 21.16px;
+  display: flex;
+  flex-direction: column;
+  gap: 19.16px;
+  background: #fff;
+  border-radius: 16.77px;
+  box-shadow: 0 2.4px 4.8px rgba(0, 0, 0, .04);
+  font-family: "Figtree", var(--font-ui);
+  color: #111;
+  line-height: normal;
+}
+.pc-head { display: flex; flex-direction: column; gap: 3.593px; }
+.pc-name { font-size: 20.361px; font-weight: 700; }
+.pc-tag { font-size: 14.372px; }
+.pc-price-wrap { display: flex; flex-direction: column; gap: 3.593px; }
+.pc-price { display: flex; align-items: baseline; gap: 7.186px; height: 38.925px; padding-bottom: 11.977px; white-space: nowrap; }
+.pc-price b { font-size: 28.745px; font-weight: 700; }
+.pc-price span { font-size: 14.372px; }
+.pc-note { font-size: 14.372px; color: var(--color-text-secondary); }
+.pc-btn {
+  height: 32.338px;
+  border-radius: 20.361px;
+  background: #8b7cf8;
+  color: #fff;
+  font-size: 14.372px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.pc-btn:hover { background: #7a69f4; }
+.pc-btn:focus-visible { outline: 3px solid #1e053a; outline-offset: 2px; }
+.pc-features {
+  list-style: none;
+  margin: 0;
+  padding: 16.768px;
+  display: flex;
+  flex-direction: column;
+  gap: 13.175px;
+  background: #f7f7ff;
+  border-radius: 14.372px;
+}
+.pc-features li { display: flex; align-items: center; gap: 7.186px; font-size: 11.977px; }
+.pc-features li.big { font-size: 14.372px; }
+.pc-features li.off { color: #9a9aa8; text-decoration: line-through; text-underline-position: from-font; text-decoration-skip-ink: none; }
+.pc-features svg { width: 11.977px; height: 11.977px; flex: none; }
+.cs-end { height: 0; }
+
+/* PlanCard entrance + Pro border lap (CSS only) */
+.tier-featured { position: relative; overflow: visible; border: 2px solid #e4e4e6; padding: 19.16px; }
+
+@property --pro-angle  { syntax: "<angle>";  inherits: false; initial-value: 0deg; }
+@property --pro-hue    { syntax: "<number>"; inherits: false; initial-value: 252; }
+@property --pro-chroma { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --pro-light  { syntax: "<number>"; inherits: false; initial-value: 0.92; }
+@property --pro-ring   { syntax: "<color>";  inherits: false; initial-value: #e4e4e6; }
+
+.cs-plans {
+  --pop-delay: 300;
+  --pop-stagger: 150;
+  --pop-dur: 700;
+  --pop-ease: cubic-bezier(.4, 0, .2, 1);
+  --lap-hold: 400;
+  --lap-delay: calc(var(--pop-delay) + 2 * var(--pop-stagger) + var(--pop-dur) + var(--lap-hold));
+  --lap-dur: 5000;
+  --settle-dur: 400;
+}
+.tier {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: tier-in calc(var(--pop-dur) * 1ms) var(--pop-ease) both;
+  animation-delay: calc((var(--pop-delay) + var(--i) * var(--pop-stagger)) * 1ms);
+}
+.tier-featured {
+  animation:
+    tier-in calc(var(--pop-dur) * 1ms) var(--pop-ease) both,
+    border-settle calc(var(--settle-dur) * 1ms) ease both;
+  animation-delay:
+    calc((var(--pop-delay) + var(--i) * var(--pop-stagger)) * 1ms),
+    calc((var(--lap-delay) + var(--lap-dur)) * 1ms);
+}
+.tier:nth-child(2) { --i: 1; }
+.tier:nth-child(3) { --i: 2; }
+@keyframes tier-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes border-settle { to { border-color: #9d8cff; } }
+
+.tier-featured > * { position: relative; z-index: 1; }
+.tier-featured::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 1;
+  border-radius: 18.77px;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(
+    in oklch shorter hue
+    from calc(-45deg + var(--pro-angle)) at 50% 50%,
+    var(--pro-ring) 0deg,
+    oklch(var(--pro-light) var(--pro-chroma) var(--pro-hue)) 22deg,
+    oklch(var(--pro-light) var(--pro-chroma) var(--pro-hue)) 68deg,
+    var(--pro-ring) 90deg,
+    var(--pro-ring) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: pro-band calc(var(--lap-dur) * 1ms) linear both;
+  animation-delay: calc(var(--lap-delay) * 1ms);
+}
+@keyframes pro-band {
+  0%   { --pro-angle: 0deg; --pro-hue: 252; --pro-chroma: 0;    --pro-light: 0.92; --pro-ring: #e4e4e6; }
+  8%   { --pro-hue: 252; --pro-chroma: 0.16; --pro-light: 0.70; }
+  32%  { --pro-hue: 252; --pro-chroma: 0.16; --pro-light: 0.70; }
+  46%  { --pro-hue: 342; --pro-chroma: 0.20; --pro-light: 0.71; }
+  70%  { --pro-hue: 342; --pro-chroma: 0.20; --pro-light: 0.71; }
+  84%  { --pro-hue: 288; --pro-chroma: 0.16; --pro-light: 0.70; --pro-ring: #e4e4e6; }
+  100% { --pro-angle: 360deg; --pro-hue: 288; --pro-chroma: 0.16; --pro-light: 0.70; --pro-ring: #9d8cff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tier, .tier-featured { opacity: 1; transform: none; animation: none; }
+  .tier-featured { border-color: #9d8cff; }
+  .tier-featured::before { animation: none; background: #9d8cff; }
+}
+
+
+@media (max-width: 1100px) {
+  .cs-plans { flex-direction: column; padding: 48px 24px; }
+}
+@media (max-width: 760px) {
+  .cs-nav { padding: 0 20px; }
+  .cs-intro { padding: 40px 20px; }
+  .cs-intro h1 { font-size: 26px; line-height: 1.25; }
+}
